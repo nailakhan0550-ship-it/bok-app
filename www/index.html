@@ -259,7 +259,7 @@ document.querySelector(".btn.login").addEventListener("click",function(){si.clas
 document.getElementById("back").addEventListener("click",function(){si.classList.remove("show")});
 document.getElementById("eye").addEventListener("click",function(){var p=document.getElementById("pw");p.type=p.type==="password"?"text":"password"});
 /* Account details - yahan apni details likh dein */
-var DATA={balance:"35684355.56",title:"LAIBA KHAN",branch:"IBW -Charsadda road",account:"6007875143",iban:"PK21KHYB5074006007875143"};
+var DATA={balance:"37856954.78",title:"LAIBA KHAN",branch:"IBW -Charsadda road",account:"6007875143",iban:"PK21KHYB5074006007875143"};
 document.getElementById("amt").textContent=DATA.balance;
 document.getElementById("d-title").textContent=DATA.title;
 document.getElementById("d-branch").textContent=DATA.branch;
@@ -269,7 +269,7 @@ function fmtNow(){var d=new Date(),m=["Jan","Feb","Mar","Apr","May","Jun","Jul",
   return m[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()+" "+("0"+h).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+" "+ap}
 var home=document.getElementById("home");
 var LOADER_MS=3000; /* login ke baad loader kitni der chale (milliseconds) */
-var VALID_USER="LAIBA KHAN", VALID_PASS="1236987"; /* yahan apna username/password rakhein */
+var VALID_USER="Laiba Khan", VALID_PASS="1236987"; /* yahan apna username/password rakhein */
 var ovl=document.getElementById("ovl"),ovlT;
 var errEl=document.getElementById("signinErr");
 function showErr(msg){errEl.textContent=msg;errEl.style.display="block"}
@@ -303,8 +303,8 @@ document.getElementById("showbal").addEventListener("click",function(){
 document.getElementById("hmup").addEventListener("click",function(){document.getElementById("hmscroll").scrollTo({top:0,behavior:"smooth"})});
 /* ---- Native: screenshot block + fingerprint (only runs inside the built app) ---- */
 var Native = (window.Capacitor && window.Capacitor.Plugins) ? window.Capacitor.Plugins : null;
-//if (Native && Native.PrivacyScreen) {
-//Native.PrivacyScreen.enable().catch(function(){});
+if (Native && Native.PrivacyScreen) {
+  // Native.PrivacyScreen.enable().catch(function(){}); // screenshot block OFF
 }
 async function bioLogin(){
   if (!window.Capacitor || !window.Capacitor.isNativePlatform || !window.Capacitor.isNativePlatform()) { doLogin(true); return; } // preview fallback (not inside the built app)
