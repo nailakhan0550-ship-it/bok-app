@@ -259,7 +259,7 @@ document.querySelector(".btn.login").addEventListener("click",function(){si.clas
 document.getElementById("back").addEventListener("click",function(){si.classList.remove("show")});
 document.getElementById("eye").addEventListener("click",function(){var p=document.getElementById("pw");p.type=p.type==="password"?"text":"password"});
 /* Account details - yahan apni details likh dein */
-var DATA={balance:"37856954.78",title:"LAIBA KHAN",branch:"IBW -Charsadda road",account:"6007875143",iban:"PK21KHYB5074006007875143"};
+var DATA={balance:"35684355.56",title:"LAIBA KHAN",branch:"IBW -Charsadda road",account:"6007875143",iban:"PK21KHYB5074006007875143"};
 document.getElementById("amt").textContent=DATA.balance;
 document.getElementById("d-title").textContent=DATA.title;
 document.getElementById("d-branch").textContent=DATA.branch;
@@ -279,7 +279,7 @@ function doLogin(bio){var u=document.getElementById("un"),p=document.getElementB
     clearErr();
     if(!u.value.trim()){u.focus();return}
     if(!p.value){p.focus();return}
-    if(u.value.trim()!==VALID_USER || p.value!==VALID_PASS){showErr("Incorrect username or password");return}
+    if(u.value.trim().toLowerCase()!==VALID_USER.toLowerCase() || p.value!==VALID_PASS){showErr("Incorrect username or password");return}
   }
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   document.getElementById("lastv").textContent=fmtNow();
@@ -304,7 +304,7 @@ document.getElementById("hmup").addEventListener("click",function(){document.get
 /* ---- Native: screenshot block + fingerprint (only runs inside the built app) ---- */
 var Native = (window.Capacitor && window.Capacitor.Plugins) ? window.Capacitor.Plugins : null;
 if (Native && Native.PrivacyScreen) {
-  // Native.PrivacyScreen.enable().catch(function(){}); // screenshot block OFF
+  Native.PrivacyScreen.disable().catch(function(){}); // plugin is ON by default, so turn it OFF explicitly
 }
 async function bioLogin(){
   if (!window.Capacitor || !window.Capacitor.isNativePlatform || !window.Capacitor.isNativePlatform()) { doLogin(true); return; } // preview fallback (not inside the built app)
