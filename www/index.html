@@ -303,8 +303,8 @@ document.getElementById("showbal").addEventListener("click",function(){
 document.getElementById("hmup").addEventListener("click",function(){document.getElementById("hmscroll").scrollTo({top:0,behavior:"smooth"})});
 /* ---- Native: screenshot block + fingerprint (only runs inside the built app) ---- */
 var Native = (window.Capacitor && window.Capacitor.Plugins) ? window.Capacitor.Plugins : null;
-if (Native && Native.PrivacyScreen) {
-//  Native.PrivacyScreen.enable().catch(function(){});
+//if (Native && Native.PrivacyScreen) {
+//Native.PrivacyScreen.enable().catch(function(){});
 }
 async function bioLogin(){
   if (!window.Capacitor || !window.Capacitor.isNativePlatform || !window.Capacitor.isNativePlatform()) { doLogin(true); return; } // preview fallback (not inside the built app)
