@@ -3,16 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "build": "esbuild www/app.js --bundle --platform=browser --format=iife --outfile=www/bundle.js",
     "sync": "cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/core": "^6.1.2",
     "@capacitor-community/privacy-screen": "^6.0.0",
-    "@aparajita/capacitor-biometric-auth": "^8.0.0"
+    "@aparajita/capacitor-biometric-auth": "8.0.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^6.1.2"
+    "@capacitor/cli": "^6.1.2",
+    "esbuild": "^0.24.2"
   }
 }
