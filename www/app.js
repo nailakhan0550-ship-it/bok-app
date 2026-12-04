@@ -7,7 +7,7 @@ document.querySelector(".btn.login").addEventListener("click",function(){si.clas
 document.getElementById("back").addEventListener("click",function(){si.classList.remove("show")});
 document.getElementById("eye").addEventListener("click",function(){var p=document.getElementById("pw");p.type=p.type==="password"?"text":"password"});
 /* Account details - yahan apni details likh dein */
-var DATA={balance:"35684355.56",title:"LAIBA KHAN",branch:"IBW -Charsadda road",account:"6007875143",iban:"PK21KHYB5074006007875143"};
+var DATA={balance:"58654862.56",title:"MUHAMMAD ASJID",branch:"IBW -Charsadda road",account:"3006049183",iban:"PK21KHYB5074003006049183"};
 document.getElementById("amt").textContent=DATA.balance;
 document.getElementById("d-title").textContent=DATA.title;
 document.getElementById("d-branch").textContent=DATA.branch;
@@ -16,8 +16,8 @@ document.getElementById("d-iban").textContent=DATA.iban;
 function fmtNow(){var d=new Date(),m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],h=d.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;
   return m[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()+" "+("0"+h).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+" "+ap}
 var home=document.getElementById("home");
-var LOADER_MS=3000; /* login ke baad loader kitni der chale (milliseconds) */
-var VALID_USER="Laiba Khan", VALID_PASS="1236987"; /* yahan apna username/password rakhein */
+var LOADER_MS=4000; /* login ke baad loader kitni der chale (milliseconds) */
+var VALID_USER="Muhammad Asjid", VALID_PASS="0900090"; /* yahan apna username/password rakhein */
 var ovl=document.getElementById("ovl"),ovlT;
 var errEl=document.getElementById("signinErr");
 function showErr(msg){errEl.textContent=msg;errEl.style.display="block"}
